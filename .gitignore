@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Data, caches, and generated experiment outputs
+data/
+cache_tokenized/
+results/
+*.pt
+*.npz
+*.parquet
+
+# Editors / OS
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.idea/

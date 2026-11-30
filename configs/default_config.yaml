@@ -1,0 +1,65 @@
+# Default experiment configuration matching Section 4.1.4 of the manuscript
+experiment:
+  cr_tag: "v3"
+  backbone: "microsoft/deberta-v3-base"
+  extra_backbones:
+    - "roberta-base"
+    - "bert-base-uncased"
+  datasets:
+    - "Amazon"
+    - "AirlineTwitter"
+    - "Sentiment140"
+    - "T4SA"
+  max_samples: 200000
+  max_len: 128
+  batch_size: 32
+  epochs: 2
+  seeds: [42, 43, 44]
+  de_extra_seeds: [45, 46]
+  ablation_seeds: [42, 43, 44]
+  backbone_seeds: [42]
+  sensitivity_seeds: [42]
+  sensitivity_dataset: "Sentiment140"
+
+optimization:
+  optimizer: "AdamW"
+  lr_backbone: 2.0e-5
+  lr_cr_modules: 1.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  schedule: "cosine"
+  grad_clip_norm: 1.0
+  precision: "fp16_mixed_loss_fp32"
+  label_smoothing: 0.025
+
+cr_it2_former:
+  n_cr_layers: 2
+  n_heads: 12
+  adapter_act: "softplus"
+  radius_adapter: true
+  init_bias: -6.0
+  entropy_coef: 1.0e-3
+  learnable_gate: true
+  use_pua: true
+  alpha_strategy: "linear"   # 1.0 -> 0.5 over all steps
+  radius_reg_beta: 0.15
+  pua_r_floor: 0.1
+  pua_beta_nll: 0.5
+  pua_decoupled: false
+  predictive_rule: "radius_temperature"  # T(S) = a + b * y_r(S), selected via 2-fold CV on validation
+
+fuzzy_baselines:
+  input_dim: 16
+  num_mf: 3
+  num_rules: 32
+  ekm_max_iters: 10
+
+evaluation:
+  ece_bins: 15
+  mc_samples: 10
+  ensemble_size: 5
+  bootstrap_iters: 1000
+  noise_levels: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
+  noise_max_samples: 5000
+  ood_max_samples: 5000
+  stage_max_samples: 2000
